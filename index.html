@@ -111,8 +111,12 @@ function render(){
   const div=document.createElement("article");
   div.className="slot"+(chosen[i]?" done":"");
   const person=chosen[i]||drawn[i]||"";
-  div.innerHTML=`<div class="slot-head"><h3>${name}</h3><span class="tag">${type}</span></div>
-   <div class="portrait"><span class="initial">${person?namesInitials(person):"?"}</span></div>
+  const portrait = person === "Gon Freecss"
+  ? '<img src="imagens/gon.jpg" alt="Gon Freecss">'
+  : `<span class="initial">${person?namesInitials(person):"?"}</span>`;
+
+div.innerHTML=`<div class="slot-head"><h3>${name}</h3><span class="tag">${type}</span></div>
+   <div class="portrait">${portrait}</div>
    <div class="${chosen[i]?'done-name':'charname'}">${chosen[i]||person||"Aguardando"}</div>
    ${chosen[i]?'<div class="small">Atributo preenchido</div>':`<button class="pick" data-index="${i}">Escolher este personagem</button>`}`;
   slots.appendChild(div);
