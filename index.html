@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -20,8 +19,7 @@ button.secondary{background:#302128;border:1px solid #56303b}
 button:disabled{opacity:.4;cursor:not-allowed}
 .panel{background:linear-gradient(145deg,#1c1418,#120d10);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0005}
 .topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-h2{font-size:19px;margin:0 0 12px}
-h3{font-size:15px;margin:0;color:#f5dce2}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0;color:#f5dce2}
 .small{color:var(--muted);font-size:13px}
 .progress{height:8px;background:#39252c;border-radius:99px;overflow:hidden;margin-top:10px}
 .bar{height:100%;background:linear-gradient(90deg,var(--red2),#ff5367);width:0;transition:width .2s}
@@ -33,10 +31,8 @@ h3{font-size:15px;margin:0;color:#f5dce2}
 .portrait{width:100%;aspect-ratio:1.2/1;border-radius:10px;background:linear-gradient(135deg,#38212a,#171116);display:grid;place-items:center;overflow:hidden;margin-bottom:9px;border:1px solid #55303b}
 .portrait img{width:100%;height:100%;object-fit:cover}
 .initial{font-weight:950;font-size:29px;color:#ff8292}
-.charname{font-weight:850;font-size:14px;min-height:40px}
-.pick{width:100%;margin-top:9px;padding:9px 7px;font-size:13px}
-.done-name{color:var(--gold);font-weight:800}
-.empty{text-align:center;padding:24px;color:var(--muted)}
+.charname{font-weight:850;font-size:14px;min-height:40px}.pick{width:100%;margin-top:9px;padding:9px 7px;font-size:13px}
+.done-name{color:var(--gold);font-weight:800}.empty{text-align:center;padding:24px;color:var(--muted)}
 .final-score{font-size:48px;font-weight:950;color:var(--gold);line-height:1.1}
 .scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
 .score{padding:10px;background:#21171c;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:8px}
@@ -46,354 +42,119 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">HxH RANDOMIZER</div>
-  <div class="subtitle">Monte sua equipe. Descubra sua pontuação.</div>
-</header>
+<header><div class="logo">HxH RANDOMIZER</div><div class="subtitle">Monte sua equipe. Descubra sua pontuação.</div></header>
 <main>
-  <div class="toolbar">
-    <button id="startBtn">Começar sorteio</button>
-    <button class="secondary" id="resetBtn">Reiniciar jogo</button>
-  </div>
-
-  <section class="panel">
-    <div class="topline">
-      <div><h2>Seu progresso</h2><div class="small" id="progressText">0 de 15 atributos preenchidos</div></div>
-      <strong id="progressPct">0%</strong>
-    </div>
-    <div class="progress"><div class="bar" id="progressBar"></div></div>
-  </section>
-
-  <section class="panel">
-    <div class="topline">
-      <h2>Os 15 atributos</h2>
-      <span class="small">Escolha somente 1 personagem por rodada</span>
-    </div>
-    <div id="slots" class="grid"><div class="empty">Clique em “Começar sorteio” para sortear os personagens.</div></div>
-    <div class="notice">
-      Os personagens são sorteados simultaneamente nos atributos ainda disponíveis. Ao escolher um, os demais continuam elegíveis para sorteios futuros. Os seis atributos de Nen respeitam as categorias cadastradas; personagens sem tipo confirmado não entram nessas seis categorias.
-    </div>
-  </section>
-
-  <section class="panel" id="resultPanel" hidden>
-    <h2>Resultado final</h2>
-    <div class="final-score" id="overall">—</div>
-    <div class="small">Nota geral de 0 a 10</div>
-    <h3 style="margin:18px 0 10px">Notas individuais</h3>
-    <div class="scoregrid" id="scores"></div>
-    <div class="notice" id="evaluation"></div>
-  </section>
+<div class="toolbar"><button id="startBtn">Começar sorteio</button><button class="secondary" id="resetBtn">Reiniciar jogo</button></div>
+<section class="panel"><div class="topline"><div><h2>Seu progresso</h2><div class="small" id="progressText">0 de 15 atributos preenchidos</div></div><strong id="progressPct">0%</strong></div><div class="progress"><div class="bar" id="progressBar"></div></div></section>
+<section class="panel"><div class="topline"><h2>Os 15 atributos</h2><span class="small">Escolha somente 1 personagem por rodada</span></div><div id="slots" class="grid"><div class="empty">Clique em “Começar sorteio” para sortear os personagens.</div></div><div class="notice">Os personagens são sorteados simultaneamente nos atributos ainda disponíveis. Ao escolher um, os demais continuam elegíveis para sorteios futuros. Os seis atributos de Nen respeitam as categorias cadastradas; personagens sem tipo confirmado não entram nessas seis categorias.</div></section>
+<section class="panel" id="resultPanel" hidden><h2>Resultado final</h2><div class="final-score" id="overall">—</div><div class="small">Nota geral de 0 a 10</div><h3 style="margin:18px 0 10px">Notas individuais</h3><div class="scoregrid" id="scores"></div><div class="notice" id="evaluation"></div></section>
 </main>
 <footer>Projeto de fã, sem vínculo oficial com Hunter x Hunter.</footer>
-
 <script>
 const attributes=[
-  ["Força","Geral"],
-  ["Velocidade","Geral"],
-  ["Resistência","Geral"],
-  ["Versatilidade do Hatsu","Geral"],
-  ["Experiência","Geral"],
-  ["Hatsu","Geral"],
-  ["Ken","Geral"],
-  ["QI","Geral"],
-  ["QI de Batalha","Geral"],
-  ["Fortificador","Nen"],
-  ["Emissor","Nen"],
-  ["Manipulador","Nen"],
-  ["Transmutador","Nen"],
-  ["Conjurador","Nen"],
-  ["Especialista","Nen"]
+["Força","Geral"],["Velocidade","Geral"],["Resistência","Geral"],
+["Versatilidade do Hatsu","Geral"],["Experiência","Geral"],["Hatsu","Geral"],
+["Ken","Geral"],["QI","Geral"],["QI de Batalha","Geral"],
+["Fortificador","Nen"],["Emissor","Nen"],["Manipulador","Nen"],
+["Transmutador","Nen"],["Conjurador","Nen"],["Especialista","Nen"]
 ];
 
-const roster=`Gon Freecss|Killua Zoldyck|Kurapika|Leorio Paradinight|Hisoka Morow|Ging Freecss|Isaac Netero|Biscuit Krueger|Wing|Zushi|Kite|Chrollo Lucilfer|Illumi Zoldyck|Silva Zoldyck|Zeno Zoldyck|Milluki Zoldyck|Kalluto Zoldyck|Alluka (Nanika)|Kikyo Zoldyck|Gotoh|Canary|Tsubone|Satotz|Menchi|Buhara|Tonpa|Hanzo|Pokkle|Ponzu|Beans|Morel Mackernasey|Knov|Knuckle Bine|Shoot McMahon|Palm Siberia|Meleoron|Ikalgo|Colt|Neon Nostrade|Meruem|Neferpitou|Shaiapouf|Menthuthuyoupi|Cheetu|Zazan|Leol|Welfin|Rammot|Gyro|Koala|Bloster|Hina|Flutter|Feitan Portor|Machi Komacine|Nobunaga Hazama|Uvogin|Phinks Magcub|Franklin Bordeau|Shizuku Murasaki|Shalnark|Pakunoda|Bonolenov Ndongo|Kortopi|Razor|Genthru|Sub|Bara|Abengane|Goreinu|Tsezguerra|Pariston Hill|Cheadle Yorkshire|Mizaistom Nana|Botobai Gigante|Kanzai|Piyon|Ginta|Saccho Kobayakawa|Saiyuu|Gel|Cluck|Beyond Netero|Dalzollene|Basho|Melody|Baise|Squala`.split("|");
+// 91 personagens: elenco anterior, sem Beyond Netero, mais Kastro, Riehlvelt, Sadaso e Gido.
+const roster=`Gon Freecss|Killua Zoldyck|Kurapika|Leorio Paradinight|Hisoka Morow|Ging Freecss|Isaac Netero|Biscuit Krueger|Wing|Zushi|Kite|Chrollo Lucilfer|Illumi Zoldyck|Silva Zoldyck|Zeno Zoldyck|Milluki Zoldyck|Kalluto Zoldyck|Alluka (Nanika)|Kikyo Zoldyck|Gotoh|Canary|Tsubone|Satotz|Menchi|Buhara|Tonpa|Hanzo|Pokkle|Ponzu|Beans|Morel Mackernasey|Knov|Knuckle Bine|Shoot McMahon|Palm Siberia|Meleoron|Ikalgo|Colt|Neon Nostrade|Meruem|Neferpitou|Shaiapouf|Menthuthuyoupi|Cheetu|Zazan|Leol|Welfin|Rammot|Gyro|Koala|Bloster|Hina|Flutter|Feitan Portor|Machi Komacine|Nobunaga Hazama|Uvogin|Phinks Magcub|Franklin Bordeau|Shizuku Murasaki|Shalnark|Pakunoda|Bonolenov Ndongo|Kortopi|Razor|Genthru|Sub|Bara|Abengane|Goreinu|Tsezguerra|Pariston Hill|Cheadle Yorkshire|Mizaistom Nana|Botobai Gigante|Kanzai|Piyon|Ginta|Saccho Kobayakawa|Saiyuu|Gel|Cluck|Dalzollene|Basho|Melody|Baise|Squala|Kastro|Riehlvelt|Sadaso|Gido`.split("|");
 
 const nen={
-  "Fortificador":[
-    "Gon Freecss","Isaac Netero","Uvogin","Palm Siberia",
-    "Nobunaga Hazama","Phinks Magcub","Ikalgo","Wing"
-  ],
-  "Emissor":[
-    "Leorio Paradinight","Silva Zoldyck","Zeno Zoldyck",
-    "Knov","Meruem","Pokkle","Franklin Bordeau","Razor",
-    "Melody"
-  ],
-  "Manipulador":[
-    "Illumi Zoldyck","Morel Mackernasey","Kalluto Zoldyck",
-    "Shaiapouf","Shalnark","Shoot McMahon","Zushi","Ponzu",
-    "Zazan","Baise","Squala"
-  ],
-  "Transmutador":[
-    "Killua Zoldyck","Hisoka Morow","Biscuit Krueger",
-    "Feitan Portor","Machi Komacine","Menthuthuyoupi"
-  ],
-  "Conjurador":[
-    "Kurapika","Kite","Knuckle Bine","Shizuku Murasaki",
-    "Genthru","Kortopi","Abengane","Cheetu","Basho"
-  ],
-  "Especialista":[
-    "Chrollo Lucilfer","Pakunoda","Neferpitou","Neon Nostrade"
-  ]
+"Fortificador":["Gon Freecss","Isaac Netero","Uvogin","Palm Siberia","Nobunaga Hazama","Phinks Magcub","Ikalgo","Wing","Kastro","Gido"],
+"Emissor":["Leorio Paradinight","Silva Zoldyck","Zeno Zoldyck","Knov","Meruem","Pokkle","Franklin Bordeau","Razor","Melody"],
+"Manipulador":["Illumi Zoldyck","Morel Mackernasey","Kalluto Zoldyck","Shaiapouf","Shalnark","Shoot McMahon","Zushi","Ponzu","Zazan","Baise","Squala"],
+"Transmutador":["Killua Zoldyck","Hisoka Morow","Biscuit Krueger","Feitan Portor","Machi Komacine","Menthuthuyoupi","Sadaso"],
+"Conjurador":["Kurapika","Kite","Knuckle Bine","Shizuku Murasaki","Genthru","Kortopi","Abengane","Cheetu","Basho"],
+"Especialista":["Chrollo Lucilfer","Pakunoda","Neferpitou","Neon Nostrade"]
 };
-
-// Dalzollene permanece apenas nos atributos gerais:
-// seu tipo de Nen não está confirmado de forma confiável.
+// Riehlvelt e Dalzollene permanecem apenas nos atributos gerais: tipo natural não confirmado no projeto.
 
 const portraits={
-  "Gon Freecss":"imagens/gon.jpg",
-  "Killua Zoldyck":"imagens/killua.jpg",
-  "Kurapika":"imagens/kurapika.jpg",
-  "Hisoka Morow":"imagens/hisoka.jpg",
-  "Illumi Zoldyck":"imagens/illumi.jpg",
-  "Chrollo Lucilfer":"imagens/chrollo.jpg",
-  "Leorio Paradinight":"imagens/leorio.jpg",
-  "Feitan Portor":"imagens/feitan.jpg",
-  "Silva Zoldyck":"imagens/silva.jpg",
-  "Zeno Zoldyck":"imagens/zeno.jpg",
-  "Milluki Zoldyck":"imagens/milluki.jpg",
-  "Kalluto Zoldyck":"imagens/kalluto.jpg",
-  "Kikyo Zoldyck":"imagens/kikyo.jpg",
-  "Alluka (Nanika)":"imagens/alluka.jpg",
-  "Ging Freecss":"imagens/ging.jpg",
-  "Biscuit Krueger":"imagens/biscuit.jpg",
-  "Kite":"imagens/pipa.jpg",
-  "Gotoh":"imagens/gotoh.jpg",
-  "Canary":"imagens/canário.jpg",
-  "Tsubone":"imagens/tsubone.jpg",
-  "Satotz":"imagens/satotz.jpg",
-  "Menchi":"imagens/menchi.jpg",
-  "Buhara":"imagens/buhara.jpg",
-  "Tonpa":"imagens/tonpa.jpg",
-  "Hanzo":"imagens/hanzo.jpg",
-  "Pokkle":"imagens/pockle.jpg",
-  "Ponzu":"imagens/ponzu.jpg",
-  "Isaac Netero":"imagens/netero.jpg",
-  "Pakunoda":"imagens/pakunoda.jpg",
-  "Uvogin":"imagens/uvogin.jpg",
-  "Nobunaga Hazama":"imagens/nobunaga.jpg",
-  "Rammot":"imagens/rammot.jpg",
-  "Machi Komacine":"imagens/machi.jpg",
-  "Bonolenov Ndongo":"imagens/bonolenov.jpg",
-  "Shalnark":"imagens/shalnark.jpg",
-  "Palm Siberia":"imagens/palm.jpg",
-  "Shizuku Murasaki":"imagens/shizuku.jpg",
-  "Phinks Magcub":"imagens/phinks.jpg",
-  "Kortopi":"imagens/kortopi.jpg",
-  "Cheetu":"imagens/cheetu.jpg",
-  "Colt":"imagens/colt.jpg",
-  "Meruem":"imagens/meruem.jpg",
-  "Leol":"imagens/leol.jpg",
-  "Meleoron":"imagens/meleoron.jpg",
-  "Gyro":"imagens/gyro.jpg",
-  "Bloster":"imagens/bloster.jpg",
-  "Menthuthuyoupi":"imagens/Menthuthuyoupi.jpg",
-  "Welfin":"imagens/welfin.jpg",
-  "Flutter":"imagens/flutter.jpg",
-  "Ikalgo":"imagens/ikalgo.jpg",
-  "Hina":"imagens/hina.jpg",
-  "Neferpitou":"imagens/neferpitou.jpg",
-  "Koala":"imagens/koala.jpg",
-  "Zazan":"imagens/zazan.jpg",
-  "Neon Nostrade":"imagens/neon.jpg",
-  "Shaiapouf":"imagens/shaipouf.jpg"
+"Gon Freecss":"gon.jpg","Killua Zoldyck":"killua.jpg","Kurapika":"kurapika.jpg","Leorio Paradinight":"leorio.jpg",
+"Hisoka Morow":"hisoka.jpg","Ging Freecss":"ging.jpg","Isaac Netero":"netero.jpg","Biscuit Krueger":"biscuit.jpg",
+"Wing":"wing.jpg","Zushi":"zushi.jpg","Kite":"kite.jpg","Chrollo Lucilfer":"chrollo.jpg","Illumi Zoldyck":"illumi.jpg",
+"Silva Zoldyck":"silva.jpg","Zeno Zoldyck":"zeno.jpg","Milluki Zoldyck":"milluki.jpg","Kalluto Zoldyck":"kalluto.jpg",
+"Alluka (Nanika)":"alluka.jpg","Kikyo Zoldyck":"kikyo.jpg","Gotoh":"gotoh.jpg","Canary":"canary.jpg","Tsubone":"tsubone.jpg",
+"Satotz":"satotz.jpg","Menchi":"menchi.jpg","Buhara":"buhara.jpg","Tonpa":"tonpa.jpg","Hanzo":"hanzo.jpg",
+"Pokkle":"pockle.jpg","Ponzu":"ponzu.jpg","Beans":"beans.jpg","Morel Mackernasey":"morel.jpg","Knov":"knov.jpg",
+"Knuckle Bine":"knuckle.jpg","Shoot McMahon":"shoot.jpg","Palm Siberia":"palm.jpg","Meleoron":"meleoron.jpg",
+"Ikalgo":"ikalgo.jpg","Colt":"colt.jpg","Neon Nostrade":"neon.jpg","Meruem":"meruem.jpg","Neferpitou":"neferpitou.jpg",
+"Shaiapouf":"shaipouf.jpg","Menthuthuyoupi":"Menthuthuyoupi.jpg","Cheetu":"cheetu.jpg","Zazan":"zazan.jpg",
+"Leol":"leol.jpg","Welfin":"welfin.jpg","Rammot":"rammot.jpg","Gyro":"gyro.jpg","Koala":"koala.jpg",
+"Bloster":"bloster.jpg","Hina":"hina.jpg","Flutter":"flutter.jpg","Feitan Portor":"feitan.jpg","Machi Komacine":"machi.jpg",
+"Nobunaga Hazama":"nobunaga.jpg","Uvogin":"uvogin.jpg","Phinks Magcub":"phinks.jpg","Shizuku Murasaki":"shizuku.jpg",
+"Shalnark":"shalnark.jpg","Pakunoda":"pakunoda.jpg","Bonolenov Ndongo":"bonolenov.jpg","Kortopi":"kortopi.jpg",
+"Razor":"razor.jpg","Sub":"sub.jpg","Bara":"bara.jpg","Abengane":"abengane.jpg","Goreinu":"goreinu.jpg",
+"Tsezguerra":"tsezguerra.jpg","Pariston Hill":"pariston.jpg","Cheadle Yorkshire":"cheadle.jpg","Mizaistom Nana":"mizaistom.jpg",
+"Botobai Gigante":"botobai.jpg","Piyon":"piyon.jpg","Ginta":"ginta.jpg","Saccho Kobayakawa":"saccho.jpg",
+"Saiyuu":"saiyuu.jpg","Cluck":"cluck.jpg","Dalzollene":"dalzollene.jpg","Basho":"basho.jpg","Melody":"melody.jpg",
+"Baise":"baise.jpg","Squala":"squala.jpg","Kastro":"kastro.jpg","Riehlvelt":"riehlvelt.jpg","Sadaso":"sadaso.jpg","Gido":"gido.jpg"
 };
+Object.keys(portraits).forEach(name=>portraits[name]="imagens/"+portraits[name]);
 
-const high=new Set([
-  "Meruem","Isaac Netero","Ging Freecss","Chrollo Lucilfer",
-  "Neferpitou","Silva Zoldyck","Zeno Zoldyck","Hisoka Morow",
-  "Morel Mackernasey","Biscuit Krueger","Nobunaga Hazama","Beyond Netero"
-]);
-const strong=new Set([
-  "Killua Zoldyck","Kurapika","Gon Freecss","Kite",
-  "Illumi Zoldyck","Feitan Portor","Uvogin","Razor",
-  "Knuckle Bine","Shoot McMahon","Shaiapouf","Menthuthuyoupi",
-  "Franklin Bordeau","Knov","Palm Siberia","Pariston Hill",
-  "Botobai Gigante"
-]);
-
-const namesInitials=name=>name
-  .split(/[\s()'-]+/)
-  .filter(Boolean)
-  .slice(0,2)
-  .map(part=>part[0])
-  .join("")
-  .toUpperCase();
-
-let chosen={};
-let drawn={};
-let active=false;
-
+const high=new Set(["Meruem","Isaac Netero","Ging Freecss","Chrollo Lucilfer","Neferpitou","Silva Zoldyck","Zeno Zoldyck","Hisoka Morow","Morel Mackernasey","Biscuit Krueger","Nobunaga Hazama"]);
+const strong=new Set(["Killua Zoldyck","Kurapika","Gon Freecss","Kite","Illumi Zoldyck","Feitan Portor","Uvogin","Razor","Knuckle Bine","Shoot McMahon","Shaiapouf","Menthuthuyoupi","Franklin Bordeau","Knov","Palm Siberia","Pariston Hill","Botobai Gigante","Kastro"]);
+const namesInitials=name=>name.split(/[\s()'-]+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase();
+let chosen={},drawn={},active=false;
 const $=id=>document.getElementById(id);
-
-function candidates(index){
-  const [name,type]=attributes[index];
-  return type==="Geral" ? roster : (nen[name]||[]);
-}
-
-function drawAll(){
-  drawn={};
-  attributes.forEach((attribute,index)=>{
-    if(chosen[index]) return;
-    const pool=candidates(index);
-    if(pool.length){
-      drawn[index]=pool[Math.floor(Math.random()*pool.length)];
-    }
-  });
-}
-
+function candidates(index){const [name,type]=attributes[index];return type==="Geral"?roster:(nen[name]||[]);}
+function drawAll(){drawn={};attributes.forEach((attribute,index)=>{if(chosen[index])return;const pool=candidates(index);if(pool.length)drawn[index]=pool[Math.floor(Math.random()*pool.length)];});}
 function makePortrait(person){
-  const wrapper=document.createElement("div");
-  wrapper.className="portrait";
-
-  const fallback=document.createElement("span");
-  fallback.className="initial";
-  fallback.textContent=person ? namesInitials(person) : "?";
-  wrapper.appendChild(fallback);
-
-  const source=portraits[person];
-  if(source){
-    const img=document.createElement("img");
-    img.src=source;
-    img.alt=person;
-    img.addEventListener("error",()=>img.remove());
-    img.addEventListener("load",()=>fallback.remove());
-    wrapper.appendChild(img);
-  }
-  return wrapper;
+ const wrapper=document.createElement("div");wrapper.className="portrait";
+ const fallback=document.createElement("span");fallback.className="initial";fallback.textContent=person?namesInitials(person):"?";wrapper.appendChild(fallback);
+ const source=portraits[person];if(source){const img=document.createElement("img");img.src=source;img.alt=person;img.addEventListener("error",()=>img.remove());img.addEventListener("load",()=>fallback.remove());wrapper.appendChild(img);}
+ return wrapper;
 }
-
 function render(){
-  const filled=Object.keys(chosen).length;
-  const percent=Math.round(filled/attributes.length*100);
-
-  $("progressText").textContent=`${filled} de ${attributes.length} atributos preenchidos`;
-  $("progressPct").textContent=percent+"%";
-  $("progressBar").style.width=percent+"%";
-
-  const slots=$("slots");
-  slots.innerHTML="";
-
-  if(!active){
-    slots.innerHTML='<div class="empty">Clique em “Começar sorteio” para começar.</div>';
-    $("resultPanel").hidden=true;
-    return;
-  }
-
-  attributes.forEach(([name,type],index)=>{
-    const card=document.createElement("article");
-    card.className="slot"+(chosen[index]?" done":"");
-
-    const head=document.createElement("div");
-    head.className="slot-head";
-    const heading=document.createElement("h3");
-    heading.textContent=name;
-    const tag=document.createElement("span");
-    tag.className="tag";
-    tag.textContent=type;
-    head.append(heading,tag);
-    card.appendChild(head);
-
-    const person=chosen[index]||drawn[index]||"";
-    card.appendChild(makePortrait(person));
-
-    const nameLine=document.createElement("div");
-    nameLine.className=chosen[index]?"done-name":"charname";
-    nameLine.textContent=chosen[index]||person||"Aguardando";
-    card.appendChild(nameLine);
-
-    if(chosen[index]){
-      const status=document.createElement("div");
-      status.className="small";
-      status.textContent="Atributo preenchido";
-      card.appendChild(status);
-    }else{
-      const button=document.createElement("button");
-      button.className="pick";
-      button.textContent="Escolher este personagem";
-      button.addEventListener("click",()=>pick(index));
-      card.appendChild(button);
-    }
-
-    slots.appendChild(card);
-  });
-
-  $("resultPanel").hidden=filled!==attributes.length;
-  if(filled===attributes.length) showResults();
+ const filled=Object.keys(chosen).length,percent=Math.round(filled/attributes.length*100);
+ $("progressText").textContent=`${filled} de ${attributes.length} atributos preenchidos`;
+ $("progressPct").textContent=percent+"%";$("progressBar").style.width=percent+"%";
+ const slots=$("slots");slots.innerHTML="";
+ if(!active){slots.innerHTML='<div class="empty">Clique em “Começar sorteio” para começar.</div>';$("resultPanel").hidden=true;return;}
+ attributes.forEach(([name,type],index)=>{
+  const card=document.createElement("article");card.className="slot"+(chosen[index]?" done":"");
+  const head=document.createElement("div");head.className="slot-head";
+  const heading=document.createElement("h3");heading.textContent=name;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=type;head.append(heading,tag);card.appendChild(head);
+  const person=chosen[index]||drawn[index]||"";card.appendChild(makePortrait(person));
+  const nameLine=document.createElement("div");nameLine.className=chosen[index]?"done-name":"charname";nameLine.textContent=chosen[index]||person||"Aguardando";card.appendChild(nameLine);
+  if(chosen[index]){const status=document.createElement("div");status.className="small";status.textContent="Atributo preenchido";card.appendChild(status);}
+  else{const button=document.createElement("button");button.className="pick";button.textContent="Escolher este personagem";button.addEventListener("click",()=>pick(index));card.appendChild(button);}
+  slots.appendChild(card);
+ });
+ $("resultPanel").hidden=filled!==attributes.length;if(filled===attributes.length)showResults();
 }
-
-function pick(index){
-  if(chosen[index]||!drawn[index]) return;
-  chosen[index]=drawn[index];
-
-  if(Object.keys(chosen).length<attributes.length){
-    drawAll();
-  }else{
-    drawn={};
-  }
-  render();
-}
-
-function start(){
-  chosen={};
-  active=true;
-  drawAll();
-  render();
-}
-
-// Pontuação geral provisória. As notas específicas de Força serão
-// refinadas separadamente, conforme o ranking que estamos construindo.
+function pick(index){if(chosen[index]||!drawn[index])return;chosen[index]=drawn[index];if(Object.keys(chosen).length<attributes.length)drawAll();else drawn={};render();}
+function start(){chosen={};active=true;drawAll();render();}
 function scoreFor(index,person){
-  let base=5.5;
-  if(high.has(person)) base=8.8;
-  else if(strong.has(person)) base=7.8;
-  else if(["Tonpa"].includes(person)) base=4.3;
-
-  const [attribute,type]=attributes[index];
-
-  if(type==="Nen"){
-    return nen[attribute].includes(person) ? Math.min(10,base+0.7) : 5.0;
-  }
-
-  if(attribute==="Versatilidade do Hatsu"){
-    if(person==="Morel Mackernasey") return 9.8;
-    if(person==="Zeno Zoldyck") return 8.8;
-    if(person==="Alluka (Nanika)") return 10;
-    if(["Chrollo Lucilfer","Ging Freecss","Hisoka Morow","Kurapika","Neferpitou"].includes(person)) return 9.2;
-    return Math.min(9.5,base+0.2);
-  }
-
-  if(attribute==="QI"||attribute==="QI de Batalha"){
-    if(["Ging Freecss","Chrollo Lucilfer","Pariston Hill","Meruem","Isaac Netero","Morel Mackernasey","Kurapika"].includes(person)) return 9.3;
-    return Math.min(9.5,base);
-  }
-
-  return Math.min(10,base);
+ let base=5.5;if(high.has(person))base=8.8;else if(strong.has(person))base=7.8;else if(person==="Tonpa")base=4.3;
+ const [attribute,type]=attributes[index];
+ if(type==="Nen")return nen[attribute].includes(person)?Math.min(10,base+0.7):5;
+ if(attribute==="Versatilidade do Hatsu"){
+  if(person==="Morel Mackernasey")return 9.8;if(person==="Zeno Zoldyck")return 8.8;if(person==="Alluka (Nanika)")return 10;
+  if(["Chrollo Lucilfer","Ging Freecss","Hisoka Morow","Kurapika","Neferpitou"].includes(person))return 9.2;
+  return Math.min(9.5,base+0.2);
+ }
+ if(attribute==="QI"||attribute==="QI de Batalha"){
+  if(["Ging Freecss","Chrollo Lucilfer","Pariston Hill","Meruem","Isaac Netero","Morel Mackernasey","Kurapika"].includes(person))return 9.3;
+  return Math.min(9.5,base);
+ }
+ return Math.min(10,base);
 }
-
 function showResults(){
-  const values=attributes.map((attribute,index)=>scoreFor(index,chosen[index]));
-  const average=values.reduce((sum,value)=>sum+value,0)/values.length;
-
-  $("overall").textContent=average.toFixed(1)+"/10";
-  $("scores").innerHTML=attributes.map((attribute,index)=>
-    `<div class="score"><span>${attribute[0]}</span><strong>${values[index].toFixed(1)}</strong></div>`
-  ).join("");
-
-  const best=Math.max(...values);
-  const worst=Math.min(...values);
-  const bestNames=attributes.filter((attribute,index)=>values[index]===best).map(attribute=>attribute[0]).join(", ");
-  const worstNames=attributes.filter((attribute,index)=>values[index]===worst).map(attribute=>attribute[0]).join(", ");
-
-  $("evaluation").textContent=
-    `Destaque: ${bestNames} (${best.toFixed(1)}). Menor nota: ${worstNames} (${worst.toFixed(1)}). As notas desta versão são estimativas iniciais e serão refinadas por atributo.`;
+ const values=attributes.map((attribute,index)=>scoreFor(index,chosen[index])),average=values.reduce((sum,value)=>sum+value,0)/values.length;
+ $("overall").textContent=average.toFixed(1)+"/10";
+ $("scores").innerHTML=attributes.map((attribute,index)=>`<div class="score"><span>${attribute[0]}</span><strong>${values[index].toFixed(1)}</strong></div>`).join("");
+ const best=Math.max(...values),worst=Math.min(...values);
+ const bestNames=attributes.filter((attribute,index)=>values[index]===best).map(attribute=>attribute[0]).join(", ");
+ const worstNames=attributes.filter((attribute,index)=>values[index]===worst).map(attribute=>attribute[0]).join(", ");
+ $("evaluation").textContent=`Destaque: ${bestNames} (${best.toFixed(1)}). Menor nota: ${worstNames} (${worst.toFixed(1)}). As notas desta versão são estimativas iniciais e serão refinadas por atributo.`;
 }
-
 $("startBtn").addEventListener("click",start);
-$("resetBtn").addEventListener("click",()=>{
-  chosen={};
-  drawn={};
-  active=false;
-  render();
-});
+$("resetBtn").addEventListener("click",()=>{chosen={};drawn={};active=false;render();});
 </script>
 </body>
 </html>
