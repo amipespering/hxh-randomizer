@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -6,394 +5,189 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100b0d">
 <title>HxH Randomizer</title>
-
 <style>
-:root{
---bg:#0c090b;
---panel:#171114;
---panel2:#21171c;
---red:#e33148;
---red2:#8e1e31;
---text:#f7edf0;
---muted:#b9aab0;
---line:#38242b;
---gold:#f2c879
-}
-
+:root{--bg:#0c090b;--panel:#171114;--panel2:#21171c;--red:#e33148;--red2:#8e1e31;--text:#f7edf0;--muted:#b9aab0;--line:#38242b;--gold:#f2c879}
 *{box-sizing:border-box}
-
-body{
-margin:0;
-background:radial-gradient(ellipse at top,#281018 0,#0c090b 52%);
-color:var(--text);
-font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif
-}
-
-header{
-padding:26px 18px 20px;
-text-align:center;
-border-bottom:1px solid var(--line)
-}
-
-.logo{
-font-weight:950;
-letter-spacing:.12em;
-color:var(--red);
-font-size:clamp(27px,6vw,42px);
-text-shadow:0 0 22px #e3314833
-}
-
+body{margin:0;background:radial-gradient(ellipse at top,#281018 0,#0c090b 52%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px 18px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-weight:950;letter-spacing:.12em;color:var(--red);font-size:clamp(27px,6vw,42px);text-shadow:0 0 22px #e3314833}
 .subtitle{color:var(--muted);margin-top:4px}
-
 main{max-width:1050px;margin:auto;padding:20px 14px 50px}
-
-.toolbar{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-justify-content:center;
-margin:10px 0 20px
-}
-
-button{
-border:0;
-border-radius:11px;
-padding:12px 17px;
-font-weight:800;
-cursor:pointer;
-background:var(--red);
-color:white
-}
-
-button.secondary{
-background:#302128;
-border:1px solid #56303b
-}
-
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 20px}
+button{border:0;border-radius:11px;padding:12px 17px;font-weight:800;cursor:pointer;background:var(--red);color:white}
+button.secondary{background:#302128;border:1px solid #56303b}
 button:disabled{opacity:.4;cursor:not-allowed}
-
-.panel{
-background:linear-gradient(145deg,#1c1418,#120d10);
-border:1px solid var(--line);
-border-radius:18px;
-padding:17px;
-margin:14px 0;
-box-shadow:0 12px 30px #0005
-}
-
-.topline{
-display:flex;
-justify-content:space-between;
-gap:12px;
-align-items:center;
-flex-wrap:wrap
-}
-
+.panel{background:linear-gradient(145deg,#1c1418,#120d10);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0005}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 h2{font-size:19px;margin:0 0 12px}
 h3{font-size:15px;margin:0;color:#f5dce2}
-
 .small{color:var(--muted);font-size:13px}
-
-.progress{
-height:8px;
-background:#39252c;
-border-radius:99px;
-overflow:hidden;
-margin-top:10px
-}
-
-.bar{
-height:100%;
-background:linear-gradient(90deg,var(--red2),#ff5367);
-width:0;
-transition:width .2s
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-gap:10px
-}
-
-.slot{
-background:var(--panel2);
-border:1px solid var(--line);
-border-radius:14px;
-padding:12px;
-min-width:0
-}
-
-.slot.done{
-border-color:var(--gold);
-opacity:.75
-}
-
-.slot-head{
-display:flex;
-justify-content:space-between;
-gap:5px;
-align-items:center;
-margin-bottom:10px
-}
-
-.tag{
-font-size:10px;
-text-transform:uppercase;
-letter-spacing:.08em;
-color:#f4a5b1;
-background:#49202b;
-padding:3px 6px;
-border-radius:6px
-}
-
-.portrait{
-width:100%;
-aspect-ratio:1.2/1;
-border-radius:10px;
-background:linear-gradient(135deg,#38212a,#171116);
-display:grid;
-place-items:center;
-overflow:hidden;
-margin-bottom:9px;
-border:1px solid #55303b
-}
-
-.portrait img{
-width:100%;
-height:100%;
-object-fit:cover
-}
-
-.initial{
-font-weight:950;
-font-size:29px;
-color:#ff8292
-}
-
-.charname{
-font-weight:850;
-font-size:14px;
-min-height:40px
-}
-
-.pick{
-width:100%;
-margin-top:9px;
-padding:9px 7px;
-font-size:13px
-}
-
+.progress{height:8px;background:#39252c;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar{height:100%;background:linear-gradient(90deg,var(--red2),#ff5367);width:0;transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.slot{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.slot.done{opacity:.7;border-color:var(--gold);border-style:dashed}
+.slot-head{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-bottom:10px}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#f4a5b1;background:#49202b;padding:3px 6px;border-radius:6px}
+.portrait{width:100%;aspect-ratio:1.2/1;border-radius:10px;background:linear-gradient(135deg,#38212a,#171116);display:grid;place-items:center;overflow:hidden;margin-bottom:9px;border:1px solid #55303b}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.initial{font-weight:950;font-size:29px;color:#ff8292}
+.charname{font-weight:850;font-size:14px;min-height:40px}
+.pick{width:100%;margin-top:9px;padding:9px 7px;font-size:13px}
 .done-name{color:var(--gold);font-weight:800}
-
-.empty{
-text-align:center;
-padding:24px;
-color:var(--muted)
-}
-
-.final-score{
-font-size:48px;
-font-weight:950;
-color:var(--gold);
-line-height:1.1
-}
-
-.scoregrid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:8px
-}
-
-.score{
-padding:10px;
-background:#21171c;
-border:1px solid var(--line);
-border-radius:10px;
-display:flex;
-justify-content:space-between;
-gap:8px
-}
-
-footer{
-text-align:center;
-color:var(--muted);
-font-size:12px;
-padding:20px
-}
-
-.notice{
-padding:10px 12px;
-border-left:3px solid var(--red);
-background:#21151a;
-color:#d9c8ce;
-border-radius:7px;
-font-size:13px;
-margin-top:12px
-}
-
-@media(max-width:480px){
-main{padding:14px 10px 35px}
-.panel{padding:13px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.slot{padding:9px}
-.charname{font-size:13px}
-.pick{font-size:12px}
-}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+.final-score{font-size:48px;font-weight:950;color:var(--gold);line-height:1.1}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.score{padding:10px;background:#21171c;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.notice{padding:10px 12px;border-left:3px solid var(--red);background:#21151a;color:#d9c8ce;border-radius:7px;font-size:13px;margin-top:12px}
+@media(max-width:480px){main{padding:14px 10px 35px}.panel{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{padding:9px}.charname{font-size:13px}.pick{font-size:12px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">HxH RANDOMIZER</div>
-<div class="subtitle">Monte sua equipe. Descubra sua pontuação.</div>
+  <div class="logo">HxH RANDOMIZER</div>
+  <div class="subtitle">Monte sua equipe. Descubra sua pontuação.</div>
 </header>
-
 <main>
+  <div class="toolbar">
+    <button id="startBtn">Começar sorteio</button>
+    <button class="secondary" id="resetBtn">Reiniciar jogo</button>
+  </div>
 
-<div class="toolbar">
-<button id="startBtn">Começar sorteio</button>
-<button class="secondary" id="resetBtn">Reiniciar jogo</button>
-</div>
+  <section class="panel">
+    <div class="topline">
+      <div><h2>Seu progresso</h2><div class="small" id="progressText">0 de 15 atributos preenchidos</div></div>
+      <strong id="progressPct">0%</strong>
+    </div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+  </section>
 
-<section class="panel">
-<div class="topline">
-<div>
-<h2>Seu progresso</h2>
-<div class="small" id="progressText">0 de 15 atributos preenchidos</div>
-</div>
-<strong id="progressPct">0%</strong>
-</div>
-<div class="progress">
-<div class="bar" id="progressBar"></div>
-</div>
-</section>
+  <section class="panel">
+    <div class="topline">
+      <h2>Os 15 atributos</h2>
+      <span class="small">Escolha somente 1 personagem por rodada</span>
+    </div>
+    <div id="slots" class="grid"><div class="empty">Clique em “Começar sorteio” para sortear os personagens.</div></div>
+    <div class="notice">
+      Os personagens são sorteados simultaneamente nos atributos ainda disponíveis. Ao escolher um, os demais continuam elegíveis para sorteios futuros. Os seis atributos de Nen respeitam as categorias cadastradas; personagens sem tipo confirmado não entram nessas seis categorias.
+    </div>
+  </section>
 
-<section class="panel">
-<div class="topline">
-<h2>Os 15 atributos</h2>
-<span class="small">Escolha somente 1 personagem por rodada</span>
-</div>
-
-<div id="slots" class="grid">
-<div class="empty">Clique em “Começar sorteio” para sortear os personagens.</div>
-</div>
-
-<div class="notice">
-Os retratos são exibidos quando o arquivo correspondente está na pasta imagens. Os seis atributos de Nen usam listas provisórias de personagens com categoria conhecida.
-</div>
-</section>
-
-<section class="panel" id="resultPanel" hidden>
-<h2>Resultado final</h2>
-<div class="final-score" id="overall">—</div>
-<div class="small">Nota geral de 0 a 10</div>
-<h3 style="margin:18px 0 10px">Notas individuais</h3>
-<div class="scoregrid" id="scores"></div>
-<div class="notice" id="evaluation"></div>
-</section>
-
+  <section class="panel" id="resultPanel" hidden>
+    <h2>Resultado final</h2>
+    <div class="final-score" id="overall">—</div>
+    <div class="small">Nota geral de 0 a 10</div>
+    <h3 style="margin:18px 0 10px">Notas individuais</h3>
+    <div class="scoregrid" id="scores"></div>
+    <div class="notice" id="evaluation"></div>
+  </section>
 </main>
-
-<footer>
-Projeto de fã, sem vínculo oficial com Hunter x Hunter.
-</footer>
+<footer>Projeto de fã, sem vínculo oficial com Hunter x Hunter.</footer>
 
 <script>
-
 const attributes=[
-["Força","Geral"],
-["Velocidade","Geral"],
-["Resistência","Geral"],
-["Versatilidade do Hatsu","Geral"],
-["Experiência","Geral"],
-["Hatsu","Geral"],
-["Ken","Geral"],
-["QI","Geral"],
-["QI de Batalha","Geral"],
-["Fortificador","Nen"],
-["Emissor","Nen"],
-["Manipulador","Nen"],
-["Transmutador","Nen"],
-["Conjurador","Nen"],
-["Especialista","Nen"]
+  ["Força","Geral"],
+  ["Velocidade","Geral"],
+  ["Resistência","Geral"],
+  ["Versatilidade do Hatsu","Geral"],
+  ["Experiência","Geral"],
+  ["Hatsu","Geral"],
+  ["Ken","Geral"],
+  ["QI","Geral"],
+  ["QI de Batalha","Geral"],
+  ["Fortificador","Nen"],
+  ["Emissor","Nen"],
+  ["Manipulador","Nen"],
+  ["Transmutador","Nen"],
+  ["Conjurador","Nen"],
+  ["Especialista","Nen"]
 ];
 
-const roster=`Gon Freecss|Killua Zoldyck|Kurapika|Leorio Paradinight|Hisoka Morow|Ging Freecss|Isaac Netero|Biscuit Krueger|Wing|Zushi|Kite|Chrollo Lucilfer|Illumi Zoldyck|Silva Zoldyck|Zeno Zoldyck|Milluki Zoldyck|Kalluto Zoldyck|Alluka (Nanika)|Kikyo Zoldyck|Gotoh|Canary|Tsubone|Satotz|Menchi|Buhara|Tonpa|Hanzo|Pokkle|Ponzu|Beans|Morel Mackernasey|Knov|Knuckle Bine|Shoot McMahon|Palm Siberia|Meleoron|Ikalgo|Colt|Reina|Meruem|Neferpitou|Shaiapouf|Menthuthuyoupi|Cheetu|Zazan|Leol|Welfin|Rammot|Gyro|Koala|Bloster|Hina|Flutter|Feitan Portor|Machi Komacine|Nobunaga Hazama|Uvogin|Phinks Magcub|Franklin Bordeau|Shizuku Murasaki|Shalnark|Pakunoda|Bonolenov Ndongo|Kortopi|Razor|Genthru|Sub|Bara|Abengane|Goreinu|Tsezguerra|Pariston Hill|Cheadle Yorkshire|Mizaistom Nana|Botobai Gigante|Kanzai|Piyon|Ginta|Saccho Kobayakawa|Saiyuu|Gel|Cluck|Beyond Netero`.split("|");
+const roster=`Gon Freecss|Killua Zoldyck|Kurapika|Leorio Paradinight|Hisoka Morow|Ging Freecss|Isaac Netero|Biscuit Krueger|Wing|Zushi|Kite|Chrollo Lucilfer|Illumi Zoldyck|Silva Zoldyck|Zeno Zoldyck|Milluki Zoldyck|Kalluto Zoldyck|Alluka (Nanika)|Kikyo Zoldyck|Gotoh|Canary|Tsubone|Satotz|Menchi|Buhara|Tonpa|Hanzo|Pokkle|Ponzu|Beans|Morel Mackernasey|Knov|Knuckle Bine|Shoot McMahon|Palm Siberia|Meleoron|Ikalgo|Colt|Reina|Meruem|Neferpitou|Shaiapouf|Menthuthuyoupi|Cheetu|Zazan|Leol|Welfin|Rammot|Gyro|Koala|Bloster|Hina|Flutter|Feitan Portor|Machi Komacine|Nobunaga Hazama|Uvogin|Phinks Magcub|Franklin Bordeau|Shizuku Murasaki|Shalnark|Pakunoda|Bonolenov Ndongo|Kortopi|Razor|Genthru|Sub|Bara|Abengane|Goreinu|Tsezguerra|Pariston Hill|Cheadle Yorkshire|Mizaistom Nana|Botobai Gigante|Kanzai|Piyon|Ginta|Saccho Kobayakawa|Saiyuu|Gel|Cluck|Beyond Netero|Dalzollene|Basho|Melody|Baise|Squala`.split("|");
 
 const nen={
-"Fortificador":[
-"Gon Freecss","Isaac Netero","Uvogin","Palm Siberia",
-"Nobunaga Hazama","Phinks Magcub","Ikalgo","Wing"
-],
-"Emissor":[
-"Leorio Paradinight","Silva Zoldyck","Zeno Zoldyck",
-"Knov","Meruem","Pokkle","Franklin Bordeau","Razor"
-],
-"Manipulador":[
-"Illumi Zoldyck","Morel Mackernasey","Kalluto Zoldyck",
-"Shaiapouf","Shalnark","Shoot McMahon","Zushi","Ponzu","Zazan"
-],
-"Transmutador":[
-"Killua Zoldyck","Hisoka Morow","Biscuit Krueger",
-"Feitan Portor","Machi Komacine","Menthuthuyoupi"
-],
-"Conjurador":[
-"Kurapika","Kite","Knuckle Bine","Shizuku Murasaki",
-"Genthru","Kortopi","Abengane","Cheetu"
-],
-"Especialista":[
-"Chrollo Lucilfer","Pakunoda","Neferpitou"
-]
+  "Fortificador":[
+    "Gon Freecss","Isaac Netero","Uvogin","Palm Siberia",
+    "Nobunaga Hazama","Phinks Magcub","Ikalgo","Wing"
+  ],
+  "Emissor":[
+    "Leorio Paradinight","Silva Zoldyck","Zeno Zoldyck",
+    "Knov","Meruem","Pokkle","Franklin Bordeau","Razor",
+    "Melody"
+  ],
+  "Manipulador":[
+    "Illumi Zoldyck","Morel Mackernasey","Kalluto Zoldyck",
+    "Shaiapouf","Shalnark","Shoot McMahon","Zushi","Ponzu",
+    "Zazan","Baise","Squala"
+  ],
+  "Transmutador":[
+    "Killua Zoldyck","Hisoka Morow","Biscuit Krueger",
+    "Feitan Portor","Machi Komacine","Menthuthuyoupi"
+  ],
+  "Conjurador":[
+    "Kurapika","Kite","Knuckle Bine","Shizuku Murasaki",
+    "Genthru","Kortopi","Abengane","Cheetu","Basho"
+  ],
+  "Especialista":[
+    "Chrollo Lucilfer","Pakunoda","Neferpitou"
+  ]
 };
 
+// Dalzollene permanece apenas nos atributos gerais:
+// seu tipo de Nen não está confirmado de forma confiável.
+
 const portraits={
-"Gon Freecss":"imagens/gon.jpg",
-"Killua Zoldyck":"imagens/killua.jpg",
-"Kurapika":"imagens/kurapika.jpg",
-"Hisoka Morow":"imagens/hisoka.jpg",
-"Illumi Zoldyck":"imagens/illumi.jpg",
-"Chrollo Lucilfer":"imagens/chrollo.jpg",
-"Leorio Paradinight":"imagens/leorio.jpg",
-"Feitan Portor":"imagens/feitan.jpg",
-"Silva Zoldyck":"imagens/silva.jpg",
-"Zeno Zoldyck":"imagens/zeno.jpg",
-"Milluki Zoldyck":"imagens/milluki.jpg",
-"Kalluto Zoldyck":"imagens/kalluto.jpg",
-"Kikyo Zoldyck":"imagens/kikyo.jpg",
-"Alluka (Nanika)":"imagens/alluka.jpg",
-"Ging Freecss":"imagens/ging.jpg",
-"Biscuit Krueger":"imagens/biscuit.jpg",
-"Kite":"imagens/pipa.jpg",
-"Gotoh":"imagens/gotoh.jpg",
-"Canary":"imagens/canário.jpg",
-"Tsubone":"imagens/tsubone.jpg",
-"Satotz":"imagens/satotz.jpg",
-"Menchi":"imagens/menchi.jpg",
-"Buhara":"imagens/buhara.jpg",
-"Tonpa":"imagens/tonpa.jpg",
-"Hanzo":"imagens/hanzo.jpg",
-"Pokkle":"imagens/pockle.jpg",
-"Ponzu":"imagens/ponzu.jpg",
-"Isaac Netero":"imagens/netero.jpg"
+  "Gon Freecss":"imagens/gon.jpg",
+  "Killua Zoldyck":"imagens/killua.jpg",
+  "Kurapika":"imagens/kurapika.jpg",
+  "Hisoka Morow":"imagens/hisoka.jpg",
+  "Illumi Zoldyck":"imagens/illumi.jpg",
+  "Chrollo Lucilfer":"imagens/chrollo.jpg",
+  "Leorio Paradinight":"imagens/leorio.jpg",
+  "Feitan Portor":"imagens/feitan.jpg",
+  "Silva Zoldyck":"imagens/silva.jpg",
+  "Zeno Zoldyck":"imagens/zeno.jpg",
+  "Milluki Zoldyck":"imagens/milluki.jpg",
+  "Kalluto Zoldyck":"imagens/kalluto.jpg",
+  "Kikyo Zoldyck":"imagens/kikyo.jpg",
+  "Alluka (Nanika)":"imagens/alluka.jpg",
+  "Ging Freecss":"imagens/ging.jpg",
+  "Biscuit Krueger":"imagens/biscuit.jpg",
+  "Kite":"imagens/pipa.jpg",
+  "Gotoh":"imagens/gotoh.jpg",
+  "Canary":"imagens/canário.jpg",
+  "Tsubone":"imagens/tsubone.jpg",
+  "Satotz":"imagens/satotz.jpg",
+  "Menchi":"imagens/menchi.jpg",
+  "Buhara":"imagens/buhara.jpg",
+  "Tonpa":"imagens/tonpa.jpg",
+  "Hanzo":"imagens/hanzo.jpg",
+  "Pokkle":"imagens/pockle.jpg",
+  "Ponzu":"imagens/ponzu.jpg",
+  "Isaac Netero":"imagens/netero.jpg"
 };
 
 const high=new Set([
-"Meruem","Isaac Netero","Ging Freecss","Chrollo Lucilfer",
-"Neferpitou","Silva Zoldyck","Zeno Zoldyck","Hisoka Morow",
-"Morel Mackernasey","Biscuit Krueger","Nobunaga Hazama","Beyond Netero"
+  "Meruem","Isaac Netero","Ging Freecss","Chrollo Lucilfer",
+  "Neferpitou","Silva Zoldyck","Zeno Zoldyck","Hisoka Morow",
+  "Morel Mackernasey","Biscuit Krueger","Nobunaga Hazama","Beyond Netero"
 ]);
-
 const strong=new Set([
-"Killua Zoldyck","Kurapika","Gon Freecss","Kite",
-"Illumi Zoldyck","Feitan Portor","Uvogin","Razor",
-"Knuckle Bine","Shoot McMahon","Shaiapouf","Menthuthuyoupi",
-"Franklin Bordeau","Knov","Palm Siberia","Pariston Hill","Botobai Gigante"
+  "Killua Zoldyck","Kurapika","Gon Freecss","Kite",
+  "Illumi Zoldyck","Feitan Portor","Uvogin","Razor",
+  "Knuckle Bine","Shoot McMahon","Shaiapouf","Menthuthuyoupi",
+  "Franklin Bordeau","Knov","Palm Siberia","Pariston Hill",
+  "Botobai Gigante"
 ]);
 
-const namesInitials=n=>
-n.split(/[\s()'-]+/).filter(Boolean).slice(0,2)
-.map(x=>x[0]).join("").toUpperCase();
+const namesInitials=name=>name
+  .split(/[\s()'-]+/)
+  .filter(Boolean)
+  .slice(0,2)
+  .map(part=>part[0])
+  .join("")
+  .toUpperCase();
 
 let chosen={};
 let drawn={};
@@ -401,202 +195,177 @@ let active=false;
 
 const $=id=>document.getElementById(id);
 
-function candidates(i){
-const [name,type]=attributes[i];
-if(type==="Geral")return roster;
-return nen[name]||[];
+function candidates(index){
+  const [name,type]=attributes[index];
+  return type==="Geral" ? roster : (nen[name]||[]);
 }
 
 function drawAll(){
-drawn={};
-
-attributes.forEach((a,i)=>{
-if(chosen[i])return;
-
-const pool=candidates(i);
-
-if(pool.length){
-drawn[i]=pool[Math.floor(Math.random()*pool.length)];
+  drawn={};
+  attributes.forEach((attribute,index)=>{
+    if(chosen[index]) return;
+    const pool=candidates(index);
+    if(pool.length){
+      drawn[index]=pool[Math.floor(Math.random()*pool.length)];
+    }
+  });
 }
-});
+
+function makePortrait(person){
+  const wrapper=document.createElement("div");
+  wrapper.className="portrait";
+
+  const fallback=document.createElement("span");
+  fallback.className="initial";
+  fallback.textContent=person ? namesInitials(person) : "?";
+  wrapper.appendChild(fallback);
+
+  const source=portraits[person];
+  if(source){
+    const img=document.createElement("img");
+    img.src=source;
+    img.alt=person;
+    img.addEventListener("error",()=>img.remove());
+    img.addEventListener("load",()=>fallback.remove());
+    wrapper.appendChild(img);
+  }
+  return wrapper;
 }
 
 function render(){
+  const filled=Object.keys(chosen).length;
+  const percent=Math.round(filled/attributes.length*100);
 
-const filled=Object.keys(chosen).length;
-const pct=Math.round(filled/15*100);
+  $("progressText").textContent=`${filled} de ${attributes.length} atributos preenchidos`;
+  $("progressPct").textContent=percent+"%";
+  $("progressBar").style.width=percent+"%";
 
-$("progressText").textContent=
-`${filled} de 15 atributos preenchidos`;
+  const slots=$("slots");
+  slots.innerHTML="";
 
-$("progressPct").textContent=pct+"%";
-$("progressBar").style.width=pct+"%";
+  if(!active){
+    slots.innerHTML='<div class="empty">Clique em “Começar sorteio” para começar.</div>';
+    $("resultPanel").hidden=true;
+    return;
+  }
 
-const slots=$("slots");
-slots.innerHTML="";
+  attributes.forEach(([name,type],index)=>{
+    const card=document.createElement("article");
+    card.className="slot"+(chosen[index]?" done":"");
 
-if(!active){
-slots.innerHTML=
-'<div class="empty">Clique em “Começar sorteio” para começar.</div>';
-return;
+    const head=document.createElement("div");
+    head.className="slot-head";
+    const heading=document.createElement("h3");
+    heading.textContent=name;
+    const tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=type;
+    head.append(heading,tag);
+    card.appendChild(head);
+
+    const person=chosen[index]||drawn[index]||"";
+    card.appendChild(makePortrait(person));
+
+    const nameLine=document.createElement("div");
+    nameLine.className=chosen[index]?"done-name":"charname";
+    nameLine.textContent=chosen[index]||person||"Aguardando";
+    card.appendChild(nameLine);
+
+    if(chosen[index]){
+      const status=document.createElement("div");
+      status.className="small";
+      status.textContent="Atributo preenchido";
+      card.appendChild(status);
+    }else{
+      const button=document.createElement("button");
+      button.className="pick";
+      button.textContent="Escolher este personagem";
+      button.addEventListener("click",()=>pick(index));
+      card.appendChild(button);
+    }
+
+    slots.appendChild(card);
+  });
+
+  $("resultPanel").hidden=filled!==attributes.length;
+  if(filled===attributes.length) showResults();
 }
 
-attributes.forEach(([name,type],i)=>{
+function pick(index){
+  if(chosen[index]||!drawn[index]) return;
+  chosen[index]=drawn[index];
 
-const div=document.createElement("article");
-
-div.className="slot"+(chosen[i]?" done":"");
-
-const person=chosen[i]||drawn[i]||"";
-
-const portrait=portraits[person]
-? `<img src="${portraits[person]}" alt="${person}" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=initial>${namesInitials(person)}</span>'">`
-: `<span class="initial">${person?namesInitials(person):"?"}</span>`;
-
-div.innerHTML=`
-<div class="slot-head">
-<h3>${name}</h3>
-<span class="tag">${type}</span>
-</div>
-
-<div class="portrait">${portrait}</div>
-
-<div class="${chosen[i]?'done-name':'charname'}">
-${chosen[i]||person||"Aguardando"}
-</div>
-
-${chosen[i]
-? '<div class="small">Atributo preenchido</div>'
-: `<button class="pick" data-index="${i}">Escolher este personagem</button>`
-}
-`;
-
-slots.appendChild(div);
-
-});
-
-slots.querySelectorAll("button[data-index]").forEach(b=>{
-b.addEventListener("click",()=>{
-pick(Number(b.dataset.index));
-});
-});
-
-$("resultPanel").hidden=filled!==15;
-
-if(filled===15)showResults();
-
-}
-
-function pick(i){
-
-if(chosen[i]||!drawn[i])return;
-
-chosen[i]=drawn[i];
-
-if(Object.keys(chosen).length<15){
-drawAll();
-}else{
-drawn={};
-}
-
-render();
-
+  if(Object.keys(chosen).length<attributes.length){
+    drawAll();
+  }else{
+    drawn={};
+  }
+  render();
 }
 
 function start(){
-
-chosen={};
-active=true;
-drawAll();
-render();
-
+  chosen={};
+  active=true;
+  drawAll();
+  render();
 }
 
-function scoreFor(i,person){
+// Pontuação geral provisória. As notas específicas de Força serão
+// refinadas separadamente, conforme o ranking que estamos construindo.
+function scoreFor(index,person){
+  let base=5.5;
+  if(high.has(person)) base=8.8;
+  else if(strong.has(person)) base=7.8;
+  else if(["Tonpa"].includes(person)) base=4.3;
 
-let base=5.5;
+  const [attribute,type]=attributes[index];
 
-if(high.has(person))base=8.8;
-else if(strong.has(person))base=7.8;
-else if(person==="Tonpa")base=4.3;
+  if(type==="Nen"){
+    return nen[attribute].includes(person) ? Math.min(10,base+0.7) : 5.0;
+  }
 
-const [attr,type]=attributes[i];
+  if(attribute==="Versatilidade do Hatsu"){
+    if(person==="Morel Mackernasey") return 9.8;
+    if(person==="Zeno Zoldyck") return 8.8;
+    if(person==="Alluka (Nanika)") return 10;
+    if(["Chrollo Lucilfer","Ging Freecss","Hisoka Morow","Kurapika","Neferpitou"].includes(person)) return 9.2;
+    return Math.min(9.5,base+0.2);
+  }
 
-if(type==="Nen"){
-return nen[attr].includes(person)
-? Math.min(10,base+0.7)
-: 5.0;
-}
+  if(attribute==="QI"||attribute==="QI de Batalha"){
+    if(["Ging Freecss","Chrollo Lucilfer","Pariston Hill","Meruem","Isaac Netero","Morel Mackernasey","Kurapika"].includes(person)) return 9.3;
+    return Math.min(9.5,base);
+  }
 
-if(attr==="Versatilidade do Hatsu"){
-
-if(person==="Morel Mackernasey")return 9.8;
-if(person==="Zeno Zoldyck")return 8.8;
-if(person==="Alluka (Nanika)")return 10;
-
-if([
-"Chrollo Lucilfer","Ging Freecss","Hisoka Morow",
-"Kurapika","Neferpitou"
-].includes(person))return 9.2;
-
-return Math.min(9.5,base+0.2);
-
-}
-
-if(attr==="QI"||attr==="QI de Batalha"){
-
-if([
-"Ging Freecss","Chrollo Lucilfer","Pariston Hill",
-"Meruem","Isaac Netero","Morel Mackernasey","Kurapika"
-].includes(person))return 9.3;
-
-return Math.min(9.5,base);
-
-}
-
-return Math.min(10,base);
-
+  return Math.min(10,base);
 }
 
 function showResults(){
+  const values=attributes.map((attribute,index)=>scoreFor(index,chosen[index]));
+  const average=values.reduce((sum,value)=>sum+value,0)/values.length;
 
-const vals=attributes.map((a,i)=>scoreFor(i,chosen[i]));
+  $("overall").textContent=average.toFixed(1)+"/10";
+  $("scores").innerHTML=attributes.map((attribute,index)=>
+    `<div class="score"><span>${attribute[0]}</span><strong>${values[index].toFixed(1)}</strong></div>`
+  ).join("");
 
-const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+  const best=Math.max(...values);
+  const worst=Math.min(...values);
+  const bestNames=attributes.filter((attribute,index)=>values[index]===best).map(attribute=>attribute[0]).join(", ");
+  const worstNames=attributes.filter((attribute,index)=>values[index]===worst).map(attribute=>attribute[0]).join(", ");
 
-$("overall").textContent=avg.toFixed(1)+"/10";
-
-$("scores").innerHTML=attributes.map((a,i)=>
-`<div class="score">
-<span>${a[0]}</span>
-<strong>${vals[i].toFixed(1)}</strong>
-</div>`
-).join("");
-
-const best=Math.max(...vals);
-const worst=Math.min(...vals);
-
-const bestNames=attributes.filter((a,i)=>vals[i]===best)
-.map(a=>a[0]).join(", ");
-
-const worstNames=attributes.filter((a,i)=>vals[i]===worst)
-.map(a=>a[0]).join(", ");
-
-$("evaluation").textContent=
-`Destaque: ${bestNames} (${best.toFixed(1)}). Menor nota: ${worstNames} (${worst.toFixed(1)}). As notas desta versão são uma estimativa inicial e podem ser refinadas com avaliações mais específicas de cada personagem e atributo.`;
-
+  $("evaluation").textContent=
+    `Destaque: ${bestNames} (${best.toFixed(1)}). Menor nota: ${worstNames} (${worst.toFixed(1)}). As notas desta versão são estimativas iniciais e serão refinadas por atributo.`;
 }
 
 $("startBtn").addEventListener("click",start);
-
 $("resetBtn").addEventListener("click",()=>{
-chosen={};
-drawn={};
-active=false;
-$("resultPanel").hidden=true;
-render();
+  chosen={};
+  drawn={};
+  active=false;
+  render();
 });
-
 </script>
 </body>
 </html>
+2
