@@ -111,9 +111,35 @@ function render(){
   const div=document.createElement("article");
   div.className="slot"+(chosen[i]?" done":"");
   const person=chosen[i]||drawn[i]||"";
-  const portrait = person === "Gon Freecss"
-  ? '<img src="imagens/gon.jpg" alt="Gon Freecss">'
-  : `<span class="initial">${person?namesInitials(person):"?"}</span>`;
+  const portraits = {
+  "Gon Freecss": "imagens/gon.jpg",
+  "Killua Zoldyck": "imagens/killua.jpg",
+  "Kurapika": "imagens/kurapika.jpg",
+  "Hisoka Morow": "imagens/hisoka.jpg",
+  "Illumi Zoldyck": "imagens/illumi.jpg",
+  "Chrollo Lucilfer": "imagens/chrollo.jpg",
+  "Leorio Paradinight": "imagens/leorio.jpg",
+  "Feitan Portor": "imagens/feitan.jpg",
+  "Silva Zoldyck": "imagens/silva.jpg",
+  "Zeno Zoldyck": "imagens/zeno.jpg",
+  "Milluki Zoldyck": "imagens/milluki.jpg",
+  "Kalluto Zoldyck": "imagens/kalluto.jpg",
+  "Kikyo Zoldyck": "imagens/kikyo.jpg",
+  "Alluka (Nanika)": "imagens/alluka.jpg",
+  "Ging Freecss": "imagens/ging.jpg",
+  "Biscuit Krueger": "imagens/biscuit.jpg",
+  "Gotoh": "imagens/gotoh.jpg",
+  "Canary": "imagens/canário.jpg",
+  "Tsubone": "imagens/tsubone.jpg",
+  "Satotz": "imagens/satotz.jpg",
+  "Menchi": "imagens/menchi.jpg",
+  "Buhara": "imagens/buhara.jpg",
+  "Tonpa": "imagens/tonpa.jpg",
+  "Hanzo": "imagens/hanzo.jpg",
+  "Pokkle": "imagens/pockle.jpg",
+  "Ponzu": "imagens/ponzu.jpg",
+  "Isaac Netero": "imagens/netero.jpg"
+};2
 
 div.innerHTML=`<div class="slot-head"><h3>${name}</h3><span class="tag">${type}</span></div>
    <div class="portrait">${portrait}</div>
