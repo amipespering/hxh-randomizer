@@ -102,7 +102,7 @@ function drawAll(){
  });
 }
 function render(){
- const filled=Object.keys(chosen).length, pct=Math.round(filled/15*100);w
+ const filled=Object.keys(chosen).length, pct=Math.round(filled/15*100);
  $("progressText").textContent=`${filled} de 15 atributos preenchidos`;
  $("progressPct").textContent=pct+"%"; $("progressBar").style.width=pct+"%";
  const slots=$("slots"); slots.innerHTML="";
