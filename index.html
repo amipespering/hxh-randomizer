@@ -45,8 +45,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <header><div class="logo">HxH RANDOMIZER</div><div class="subtitle">Monte sua equipe. Descubra sua pontuação.</div></header>
 <main>
 <div class="toolbar"><button id="startBtn">Começar sorteio</button><button class="secondary" id="resetBtn">Reiniciar jogo</button></div>
-<section class="panel"><div class="topline"><div><h2>Seu progresso</h2><div class="small" id="progressText">0 de 15 atributos preenchidos</div></div><strong id="progressPct">0%</strong></div><div class="progress"><div class="bar" id="progressBar"></div></div></section>
-<section class="panel"><div class="topline"><h2>Os 15 atributos</h2><span class="small">Escolha somente 1 personagem por rodada</span></div><div id="slots" class="grid"><div class="empty">Clique em “Começar sorteio” para sortear os personagens.</div></div><div class="notice">Os personagens são sorteados simultaneamente nos atributos ainda disponíveis. Ao escolher um, os demais continuam elegíveis para sorteios futuros. Os seis atributos de Nen respeitam as categorias cadastradas; personagens sem tipo confirmado não entram nessas seis categorias.</div></section>
+<section class="panel"><div class="topline"><div><h2>Seu progresso</h2><div class="small" id="progressText">0 de 16 atributos preenchidos</div></div><strong id="progressPct">0%</strong></div><div class="progress"><div class="bar" id="progressBar"></div></div></section>
+<section class="panel"><div class="topline"><h2>Os 16 sorteios</h2><span class="small">Escolha somente 1 opção por rodada</span></div><div id="slots" class="grid"><div class="empty">Clique em “Começar sorteio” para sortear os personagens.</div></div><div class="notice">Os personagens são sorteados simultaneamente nos atributos ainda disponíveis. Ao escolher um, os demais continuam elegíveis para sorteios futuros. Os seis atributos de Nen respeitam as categorias cadastradas; personagens sem tipo confirmado não entram nessas seis categorias. O sorteio Família apresenta um dos sete grupos cadastrados.</div></section>
 <section class="panel" id="resultPanel" hidden><h2>Resultado final</h2><div class="final-score" id="overall">—</div><div class="small">Nota geral de 0 a 10</div><h3 style="margin:18px 0 10px">Notas individuais</h3><div class="scoregrid" id="scores"></div><div class="notice" id="evaluation"></div></section>
 </main>
 <footer>Projeto de fã, sem vínculo oficial com Hunter x Hunter.</footer>
@@ -56,14 +56,15 @@ const attributes=[
 ["Versatilidade do Hatsu","Geral"],["Experiência","Geral"],["Hatsu","Geral"],
 ["Ken","Geral"],["QI","Geral"],["QI de Batalha","Geral"],
 ["Fortificador","Nen"],["Emissor","Nen"],["Manipulador","Nen"],
-["Transmutador","Nen"],["Conjurador","Nen"],["Especialista","Nen"]
+["Transmutador","Nen"],["Conjurador","Nen"],["Especialista","Nen"],
+["Família","Família"]
 ];
 
-// 91 personagens: elenco anterior, sem Beyond Netero, mais Kastro, Riehlvelt, Sadaso e Gido.
-const roster=`Gon Freecss|Killua Zoldyck|Kurapika|Leorio Paradinight|Hisoka Morow|Ging Freecss|Isaac Netero|Biscuit Krueger|Wing|Zushi|Kite|Chrollo Lucilfer|Illumi Zoldyck|Silva Zoldyck|Zeno Zoldyck|Milluki Zoldyck|Kalluto Zoldyck|Alluka (Nanika)|Kikyo Zoldyck|Gotoh|Canary|Tsubone|Satotz|Menchi|Buhara|Tonpa|Hanzo|Pokkle|Ponzu|Beans|Morel Mackernasey|Knov|Knuckle Bine|Shoot McMahon|Palm Siberia|Meleoron|Ikalgo|Colt|Neon Nostrade|Meruem|Neferpitou|Shaiapouf|Menthuthuyoupi|Cheetu|Zazan|Leol|Welfin|Rammot|Gyro|Koala|Bloster|Hina|Flutter|Feitan Portor|Machi Komacine|Nobunaga Hazama|Uvogin|Phinks Magcub|Franklin Bordeau|Shizuku Murasaki|Shalnark|Pakunoda|Bonolenov Ndongo|Kortopi|Razor|Genthru|Sub|Bara|Abengane|Goreinu|Tsezguerra|Pariston Hill|Cheadle Yorkshire|Mizaistom Nana|Botobai Gigante|Kanzai|Piyon|Ginta|Saccho Kobayakawa|Saiyuu|Gel|Cluck|Dalzollene|Basho|Melody|Baise|Squala|Kastro|Riehlvelt|Sadaso|Gido`.split("|");
+// 92 personagens: elenco atualizado, incluindo Komugi.
+const roster=`Gon Freecss|Killua Zoldyck|Kurapika|Leorio Paradinight|Hisoka Morow|Ging Freecss|Isaac Netero|Biscuit Krueger|Wing|Zushi|Kite|Chrollo Lucilfer|Illumi Zoldyck|Silva Zoldyck|Zeno Zoldyck|Milluki Zoldyck|Kalluto Zoldyck|Alluka (Nanika)|Kikyo Zoldyck|Gotoh|Canary|Tsubone|Satotz|Menchi|Buhara|Tonpa|Hanzo|Pokkle|Ponzu|Beans|Morel Mackernasey|Knov|Knuckle Bine|Shoot McMahon|Palm Siberia|Meleoron|Ikalgo|Colt|Neon Nostrade|Meruem|Neferpitou|Shaiapouf|Menthuthuyoupi|Cheetu|Zazan|Leol|Welfin|Rammot|Gyro|Koala|Bloster|Hina|Flutter|Feitan Portor|Machi Komacine|Nobunaga Hazama|Uvogin|Phinks Magcub|Franklin Bordeau|Shizuku Murasaki|Shalnark|Pakunoda|Bonolenov Ndongo|Kortopi|Razor|Genthru|Sub|Bara|Abengane|Goreinu|Tsezguerra|Pariston Hill|Cheadle Yorkshire|Mizaistom Nana|Botobai Gigante|Kanzai|Piyon|Ginta|Saccho Kobayakawa|Saiyuu|Gel|Cluck|Dalzollene|Basho|Melody|Baise|Squala|Kastro|Riehlvelt|Sadaso|Gido|Komugi`.split("|");
 
 const nen={
-"Fortificador":["Gon Freecss","Isaac Netero","Uvogin","Palm Siberia","Nobunaga Hazama","Phinks Magcub","Ikalgo","Wing","Kastro","Gido"],
+"Fortificador":["Gon Freecss","Isaac Netero","Uvogin","Palm Siberia","Nobunaga Hazama","Phinks Magcub","Ikalgo","Wing","Kastro","Gido","Komugi"],
 "Emissor":["Leorio Paradinight","Silva Zoldyck","Zeno Zoldyck","Knov","Meruem","Pokkle","Franklin Bordeau","Razor","Melody"],
 "Manipulador":["Illumi Zoldyck","Morel Mackernasey","Kalluto Zoldyck","Shaiapouf","Shalnark","Shoot McMahon","Zushi","Ponzu","Zazan","Baise","Squala"],
 "Transmutador":["Killua Zoldyck","Hisoka Morow","Biscuit Krueger","Feitan Portor","Machi Komacine","Menthuthuyoupi","Sadaso"],
@@ -71,6 +72,7 @@ const nen={
 "Especialista":["Chrollo Lucilfer","Pakunoda","Neferpitou","Neon Nostrade"]
 };
 // Riehlvelt e Dalzollene permanecem apenas nos atributos gerais: tipo natural não confirmado no projeto.
+const familyGroups=["Zoldyck","Freecss","Nostrade","Quimeras","Trupe Fantasma","Caçadores","Zodíacos"];
 
 const portraits={
 "Gon Freecss":"gon.jpg","Killua Zoldyck":"killua.jpg","Kurapika":"kurapika.jpg","Leorio Paradinight":"leorio.jpg",
@@ -91,7 +93,11 @@ const portraits={
 "Tsezguerra":"tsezguerra.jpg","Pariston Hill":"pariston.jpg","Cheadle Yorkshire":"cheadle.jpg","Mizaistom Nana":"mizaistom.jpg",
 "Botobai Gigante":"botobai.jpg","Piyon":"piyon.jpg","Ginta":"ginta.jpg","Saccho Kobayakawa":"saccho.jpg",
 "Saiyuu":"saiyuu.jpg","Cluck":"cluck.jpg","Dalzollene":"dalzollene.jpg","Basho":"basho.jpg","Melody":"melody.jpg",
-"Baise":"baise.jpg","Squala":"squala.jpg","Kastro":"kastro.jpg","Riehlvelt":"riehlvelt.jpg","Sadaso":"sadaso.jpg","Gido":"gido.jpg"
+"Baise":"baise.jpg","Squala":"squala.jpg","Kastro":"kastro.jpg","Riehlvelt":"riehlvelt.jpg","Sadaso":"sadaso.jpg","Gido":"gido.jpg",
+"Komugi":"komugi.jpg",
+"Zoldyck":"zoldyck.jpg","Freecss":"freecss.jpg","Nostrade":"nostrade.jpg",
+"Quimeras":"quimeras.jpg","Trupe Fantasma":"trupe fantasma.jpg",
+"Caçadores":"caçadores.jpg","Zodíacos":"zodíacos.jpg"
 };
 Object.keys(portraits).forEach(name=>portraits[name]="imagens/"+portraits[name]);
 
@@ -100,7 +106,7 @@ const strong=new Set(["Killua Zoldyck","Kurapika","Gon Freecss","Kite","Illumi Z
 const namesInitials=name=>name.split(/[\s()'-]+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase();
 let chosen={},drawn={},active=false;
 const $=id=>document.getElementById(id);
-function candidates(index){const [name,type]=attributes[index];return type==="Geral"?roster:(nen[name]||[]);}
+function candidates(index){const [name,type]=attributes[index];if(type==="Família")return familyGroups;return type==="Geral"?roster:(nen[name]||[]);}
 function drawAll(){drawn={};attributes.forEach((attribute,index)=>{if(chosen[index])return;const pool=candidates(index);if(pool.length)drawn[index]=pool[Math.floor(Math.random()*pool.length)];});}
 function makePortrait(person){
  const wrapper=document.createElement("div");wrapper.className="portrait";
@@ -122,7 +128,7 @@ function render(){
   const person=chosen[index]||drawn[index]||"";card.appendChild(makePortrait(person));
   const nameLine=document.createElement("div");nameLine.className=chosen[index]?"done-name":"charname";nameLine.textContent=chosen[index]||person||"Aguardando";card.appendChild(nameLine);
   if(chosen[index]){const status=document.createElement("div");status.className="small";status.textContent="Atributo preenchido";card.appendChild(status);}
-  else{const button=document.createElement("button");button.className="pick";button.textContent="Escolher este personagem";button.addEventListener("click",()=>pick(index));card.appendChild(button);}
+  else{const button=document.createElement("button");button.className="pick";button.textContent="Escolher esta opção";button.addEventListener("click",()=>pick(index));card.appendChild(button);}
   slots.appendChild(card);
  });
  $("resultPanel").hidden=filled!==attributes.length;if(filled===attributes.length)showResults();
