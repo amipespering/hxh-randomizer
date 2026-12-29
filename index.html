@@ -102,7 +102,7 @@ function drawAll(){
  });
 }
 function render(){
- const filled=Object.keys(chosen).length, pct=Math.round(filled/15*100);
+ const filled=Object.keys(chosen).length, pct=Math.round(filled/15*100);w
  $("progressText").textContent=`${filled} de 15 atributos preenchidos`;
  $("progressPct").textContent=pct+"%"; $("progressBar").style.width=pct+"%";
  const slots=$("slots"); slots.innerHTML="";
@@ -136,7 +136,7 @@ function scoreFor(i,person){
  // Pontuação-base provisória, ajustada por atributo e nível geral do personagem.
  let base=5.5;
  if(high.has(person))base=8.8; else if(strong.has(person))base=7.8;
- else if(["Tonpa","Battera","Bizeff","Leorio's father"].includes(person))base=4.3;
+ else if(person==="Tonpa")base=4.3;z
  const [attr,type]=attributes[i];
  if(type==="Nen") return nen[attr].includes(person)?Math.min(10,base+0.7):5.0;
  if(attr==="Versatilidade do Hatsu"){
